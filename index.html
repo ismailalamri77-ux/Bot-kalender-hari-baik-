@@ -205,6 +205,7 @@
   }
   .toast.show{transform:translate(-50%,0)}
 </style>
+<script src="//libtl.com/sdk.js" data-zone="12517523" data-sdk="show_12517523"></script>
 </head>
 <body>
 <main>
@@ -1077,6 +1078,25 @@ function officerOf(date, lunar){
     "Halo! Saya bot <b>Kalender Hari Baik</b>. Hari ini <b>" + esc(fmtLunar(todayLunar)) +
     "</b>, hari baik untuk <b>" + officerFor(today).slice(1, 4).map(esc).join(", ") +
     "</b>, dan lainnya.<br>Tekan perintah di bawah atau ketik pertanyaanmu, contoh: “menikah kapan hari baiknya?”");
+})();
+</script>
+
+<script>
+(function(){
+  try{ if(window.Telegram && Telegram.WebApp){ Telegram.WebApp.ready(); Telegram.WebApp.expand(); } }catch(e){}
+  var shown=false;
+  function showAd(){
+    if(shown || typeof show_12517523!=="function") return;
+    shown=true;
+    try{ show_12517523().catch(function(){}); }catch(e){}
+  }
+  window.addEventListener("load",function(){
+    setTimeout(function(){
+      try{ if(typeof show_12517523==="function") show_12517523({type:"preload"}).catch(function(){}); }catch(e){}
+    },3000);
+    setTimeout(showAd,20000);
+  });
+  document.addEventListener("click",function(){ setTimeout(showAd,8000); },{once:true});
 })();
 </script>
 </body>
